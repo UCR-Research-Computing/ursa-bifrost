@@ -16,8 +16,11 @@ func TestRCPageLookAndSafety(t *testing.T) {
 			t.Errorf("missing %q", want)
 		}
 	}
-	if csp := rec.Header().Get("Content-Security-Policy"); !strings.Contains(csp, "default-src 'none'") {
-		t.Fatalf("csp %q", csp)
+	csp := rec.Header().Get("Content-Security-Policy")
+	for _, want := range []string{"default-src 'none'", "form-action 'self' https://accounts.google.com"} {
+		if !strings.Contains(csp, want) {
+			t.Fatalf("csp %q missing %q", csp, want)
+		}
 	}
 	if rec.Header().Get("X-Frame-Options") != "DENY" {
 		t.Fatal("frame")
