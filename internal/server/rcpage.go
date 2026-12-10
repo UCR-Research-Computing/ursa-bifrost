@@ -31,7 +31,7 @@ func rcPage(w http.ResponseWriter, status int, brand, title string, body templat
 	h.Set("Content-Type", "text/html; charset=utf-8")
 	h.Set("Cache-Control", "no-store")
 	h.Set("X-Frame-Options", "DENY")
-	h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'")
+	h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self' https://accounts.google.com http://127.0.0.1:* http://localhost:*")
 	w.WriteHeader(status)
 	_ = rcTmpl.Execute(w, map[string]any{"Brand": brand, "Title": title, "Body": body, "Bad": bad})
 }
